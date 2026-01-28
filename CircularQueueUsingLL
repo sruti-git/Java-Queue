@@ -1,0 +1,82 @@
+import java.util.Scanner;
+class Node{
+    int data;
+    Node next;
+    
+ Node(int data){
+        this.data=data;
+        this.next=null;
+    }
+}
+class CircularQueue{
+    Node front=null;
+    Node rear=null;
+    
+void enqueue(int x){
+    Node newNode=new Node(x);
+    if(front==null){
+        front=rear=newNode;
+        rear.next=front;
+    }else{
+        rear.next=newNode;
+        rear=newNode;
+        rear.next=front;
+    }
+    System.out.println(x+"inserted");
+}
+void dequeue(){
+    if(front==null){
+        System.out.println("Queue is Empty");
+        return;
+    }
+    if(front==rear){
+        System.out.println(front.data+"Deleted");
+        front=rear=null;
+    }else{
+        System.out.println(front.data+"Deleted");
+        front=front.next;
+        rear.next=front;
+    }
+}
+void display(){
+    if(front==null){
+        System.out.println("Queue is Empty");
+        return;
+    }
+    Node temp=front;
+    do{
+        System.out.print(temp.data+" ");
+        temp=temp.next;
+    }while(temp!=front);
+}
+}
+public class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        CircularQueue q=new CircularQueue();
+        while(true){
+            System.out.print("\n1.enqueue\n2.dequeue\n3.display\n4.exit\n");
+            System.out.println("Enter your choice: ");
+            int ch=sc.nextInt();
+        switch(ch){
+            case 1:
+                System.out.println("Enter Element:");
+                int x=sc.nextInt();
+                q.enqueue(x);
+                break;
+            case 2:
+                q.dequeue();
+                break;
+            case 3:
+                q.display();
+                break;
+            case 4:
+                System.out.println("Exit");
+                return;
+            default:
+            System.out.print("Invalid choice");
+        }
+      }
+   }
+}
+
